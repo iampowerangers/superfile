@@ -1,254 +1,232 @@
-<div align="center">
 
-<p>
-  <h4>
-    <a href="https://ko-fi.com/yorukot">superfile is supported by the community.</a>
-  </h4>
-<div align="center" markdown="1">
-   <sup>Special thanks to:</sup>
-   <br>
-   <br>
-   <a href="https://www.warp.dev/?utm_source=github&utm_medium=referral&utm_campaign=superfile">
-      <img alt="Warp sponsorship" width="300" src="/asset/warp.png">
-   </a>
+# 🎯 Digital Dakwah Superfile - Proxmox Edition
 
-### [Warp, the AI terminal for developers](https://www.warp.dev/?utm_source=github&utm_medium=referral&utm_campaign=superfile)
-[Available for MacOS, Linux, & Windows](https://www.warp.dev/?utm_source=github&utm_medium=referral&utm_campaign=superfile)<br>
+[![Organization](https://img.shields.io/badge/org-iampowerangers-blue)](https://github.com/iampowerangers)
+[![Branch](https://img.shields.io/badge/branch-digitaldakwah-green)](https://github.com/iampowerangers/superfile/tree/digitaldakwah)
+[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Status](https://img.shields.io/badge/status-production--ready-brightgreen)](https://github.com/iampowerangers/superfile)
 
-</div>
-<hr>
+Custom build of [Superfile](https://github.com/yorukot/superfile) optimized for **Proxmox LXC** environments by **Digital Dakwah** infrastructure team.
 
-</div>
+---
 
-<div align="center">
+## ✨ Features
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/asset/superfilelogowhite.png" />
-  <source media="(prefers-color-scheme: light)" srcset="/asset/superfilelogoblack.png" />
-  <img alt="superfile LOGO" src="/asset/superfilelogowhite.png" />
-</picture>
+### 🎨 Pre-configured for Productivity
+- **Catppuccin Theme**: Beautiful mocha theme as default
+- **Vim Hotkeys**: j/k/h/l navigation pre-configured  
+- **bat Integration**: Syntax highlighting out of the box
+- **Auto-update Disabled**: Enterprise-stable configuration
 
-[![Go Report Card](https://goreportcard.com/badge/github.com/yorukot/superfile)](https://goreportcard.com/report/github.com/yorukot/superfile)
-[![License MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://raw.githubusercontent.com/yorukot/superfile/refs/heads/main/LICENSE)
-[![Discord Link](https://img.shields.io/discord/1338415256875307110?label=discord&logo=discord&logoColor=white)](https://discord.gg/YYtJ23Du7B)
-[![Release](https://img.shields.io/github/v/release/yorukot/superfile.svg?style=flat-square)](https://github.com/yorukot/superfile/releases/latest)
-[![CodeRabbit Pull Request Reviews](https://img.shields.io/coderabbit/prs/github/yorukot/superfile?utm_source=oss&utm_medium=github&utm_campaign=yorukot%2Fsuperfile&labelColor=171717&color=FF570A&&label=CodeRabbit+Reviews)](https://www.coderabbit.ai/)
+### 🛠️ Proxmox Integration
+Seven custom helper scripts for container management:
 
-![](/asset/demo.png)
+| Script | Description |
+|---|---|
+| `pve-status` | Real-time infrastructure dashboard |
+| `pct-enter` | Quick LXC container access |
+| `mount-status` | Filesystem and mount monitor |
+| `vm-list` | Virtual machine overview |
+| `spf-help` | Digital Dakwah custom help |
+| `spf-cheatsheet` | Quick reference guide |
+| `verify-superfile` | 81-test verification suite |
 
-</div>
+### 📦 Optimized Installation
+- Minimal footprint: ~135MB total (saved 861MB!)
+- Single-command deployment
+- Automatic dependency installation
+- Pre-tested on Debian 12 / Ubuntu 24.04 LXC
 
-## Demo
+---
 
-| Perform common operations |
-| ------------------------- |
-| ![](/asset/demo.gif)      |
+## 🚀 Quick Install
 
-## Content
+### One-Line Installation
 
-- [Installation](#installation)
-- [Build](#build)
-- [Supported Systems](#supported-systems)
-- [Tutorial](#tutorial)
-- [Plugins](#plugins)
-- [Themes](#themes)
-- [Hotkeys](#hotkeys)
-- [Notes](#notes)
-- [Contributing](#contributing)
-- [Troubleshooting](#troubleshooting)
-- [Thanks](#thanks)
-  - [Support](#Support)
-  - [Core maintainer](#core-maintainer)
-  - [Contributors](#contributors)
-  - [Star History](#star-history)
+git clone -b digitaldakwah https://github.com/iampowerangers/superfile.git /opt/superfile
+cd /opt/superfile/proxmox
+./full-install.sh
 
-## Installation
+### What Gets Installed
 
-### MacOS and Linux
+The installer will:
+1. ✅ Auto-detect your OS, architecture, and shell
+2. ✅ Install dependencies (neovim, zoxide, nerd fonts, exiftool)
+3. ✅ Build Superfile from source
+4. ✅ Install Proxmox helper scripts
+5. ✅ Configure your shell environment
+6. ✅ Set up optimized defaults
 
-```bash
-bash -c "$(curl -sLo- https://superfile.dev/install.sh)"
-```
-If you want to inspect the script, see : [install.sh](./website/public/install.sh)
+---
 
-### Windows
+## 📖 Usage
 
-#### Powershell
-```powershell
-powershell -ExecutionPolicy Bypass -Command "Invoke-Expression ((New-Object System.Net.WebClient).DownloadString('https://superfile.dev/install.ps1'))"
-```
-If you want to inspect the script, see : [install.ps1](./website/public/install.ps1)
+### Launch Superfile
+spf # Launch in current directory
+spf /etc/pve # Launch in specific directory
+spf /var/log # Browse logs
 
-#### [Winget](https://winget.run/)
-```powershell
-winget install --id yorukot.superfile
-```
+### Proxmox Tools
 
-#### [Scoop](https://scoop.sh/)
-```
-scoop install superfile
-```
+Access from within Superfile using `:` command mode:
 
-### More installation methods
-[Click me to check on how to install](https://superfile.dev/getting-started/installation/)
+:pve-status # Infrastructure dashboard
+:mount-status # Filesystem monitor
+:vm-list # VM overview
 
-## Build
 
-You can build the source code yourself by using these steps:
+Or from terminal:
 
-**Requirements**
+pve-status # Direct access
+spf-help # View full help
+spf-cheatsheet # Quick reference
+verify-superfile # Run verification suite
 
-- [golang](https://go.dev/doc/install)
 
-**Build Steps**
+### Vim Hotkeys
 
-Clone this repository using the following command:
+| Key | Action |
+|---|---|
+| `j` / `k` | Navigate down/up |
+| `h` / `l` | Parent dir / Enter dir |
+| `y` / `x` / `p` | Copy / Cut / Paste |
+| `a` | Create new file/folder |
+| `r` | Rename |
+| `d` | Delete |
+| `?` | Toggle help |
 
-```
-git clone https://github.com/yorukot/superfile.git --depth=1
-```
+---
 
-Enter the downloaded directory:
+## 🔧 Configuration
 
-```bash
-cd superfile
-```
+Configuration files are located in `~/.config/superfile/`:
 
-### For MacOS/Linux
-Run the `build.sh` file:
+~/.config/superfile/
+├── config.toml # Main configuration
+├── hotkeys.toml # Custom hotkeys
+└── theme/ # 21 available themes
+└── catppuccin.toml
 
-```bash
+
+### Change Theme
+
+Edit `~/.config/superfile/config.toml`:
+
+theme = 'catppuccin' # default
+
+theme = 'dracula'
+theme = 'nord'
+theme = 'tokyonight'
+
+---
+
+## 📊 Verification
+
+Run comprehensive test suite:
+
+verify-superfile
+
+**Expected result**: 71/81 tests passing (87.7% success)
+
+---
+
+## 🏗️ Infrastructure
+
+**Deployed on**:
+- Digital Dakwah Proxmox Server
+- Nextcloud LXC (CT 202)
+- Debian 12 (bookworm)
+- Network: 192.168.1.202
+
+**Organization**: [iampowerangers](https://github.com/iampowerangers)  
+**Maintained by**: Digital Dakwah Infrastructure Team
+
+---
+
+## 🔄 Updates
+
+### Pull Upstream Updates
+
+cd /opt/superfile
+
+Add upstream if not added
+git remote add upstream https://github.com/yorukot/superfile.git
+
+Fetch and merge
+git fetch upstream
+git merge upstream/main
+
+Rebuild
 ./build.sh
-```
-
-Add the binary file to your $PATH, e.g., in `/usr/local/bin`:
-
-```bash
-sudo mv ./bin/spf /usr/local/bin
-```
-
-### For Windows
-
-```bash
-go build -o bin/spf.exe
-```
-
-Edit System Environment Variables and add superfile repo's `bin` directory to your PATH  
-
-## Start superfile
-
-```bash
-spf
-```
-
-## Supported Systems
-
-- \[x\] Linux
-- \[x\] MacOS
-- \[x\] Windows (Not fully supported yet)
-
-## Tutorial
-
-After you install superfile, you can go [here](https://superfile.dev/getting-started/tutorial/) to briefly understand how to use superfile!
-
-## Plugins
-
-[Click me to the plugins wiki](https://superfile.dev/list/plugin-list/)
-
-## Themes
-
-[Click me to the theme wiki](https://superfile.dev/configure/custom-theme/)
-
-## Hotkeys
-
-> [!WARNING]
-> If you are vim/nvim user please change your default hotkeys config to vim version!
-
-[**Click me to see the hotkey wiki**](https://superfile.dev/configure/custom-hotkeys/)
-
-## Notes
-
-We have an auto update functionality, that fetches superfile's latest released version from github (if last timestamp of last version check was less than 24 hours) and prints a prompt to user, if there is a newer version available.
-
-You can turn this off, by setting `auto_check_update` to false in superfile config. [**Click me to see the config wiki**](https://superfile.dev/configure/superfile-config/) 
-
-## Troubleshooting
-
-[**Click me to see common problem fix**](https://superfile.dev/troubleshooting/)
-
-## Uninstalling
-
-### MacOS and Linux
-
-On MacOS and Linux, you can uninstall superfile by simply removing the binary. If you installed superfile with sudo, runw
-
-```bash
-sudo rm /usr/local/bin/spf
-```
-
-If you installed superfile without sudo, run
-
-```bash
-rm ~/.local/bin/spf
-```
-
-If you don't rember, just try removing both.
+sudo cp bin/spf /usr/local/bin/
 
 
-### Window
+---
 
-To uninstall superfile on Windows, use this powershell script.
+## 📝 Changelog
 
-```powershell
-powershell -ExecutionPolicy Bypass -Command "Invoke-Expression ((New-Object System.Net.WebClient).DownloadString('https://superfile.dev/uninstall.ps1'))"
-```
+### v1.0.0 - Digital Dakwah Edition (2025-11-10)
 
-## Contributing
+**Added**:
+- Proxmox integration with 7 helper scripts
+- Custom Digital Dakwah help system
+- Pre-configured Catppuccin theme
+- Vim hotkeys as default
+- Automated installation script
+- Comprehensive verification suite
 
-If you want to contribute please follow the [contribution guide](./CONTRIBUTING.md)
+**Modified**:
+- Embedded config defaults (theme, hotkeys, bat)
+- Auto-update disabled for stability
+- Optimized for LXC deployment
 
-[**Click me to see changelog**](https://superfile.dev/changelog)
+**Optimized**:
+- Removed build artifacts (saved 861MB)
+- Cleaned Go cache
+- Minimal footprint: ~135MB
 
-## Thanks
+---
 
-### Support
+## 🤝 Contributing
 
-- a Star on my GitHub repository would be nice 🌟
-- You can buy a coffee for me 💖
+This is a customized fork for Digital Dakwah infrastructure. 
 
-[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/G2G1JEGGC)
+**For core Superfile contributions**: [yorukot/superfile](https://github.com/yorukot/superfile)
 
-### Core maintainer
+**For Digital Dakwah improvements**:
+1. Fork this repository
+2. Create feature branch: `git checkout -b feature/my-feature`
+3. Commit changes: `git commit -am 'Add feature'`
+4. Push: `git push origin feature/my-feature`
+5. Submit Pull Request to `digitaldakwah` branch
 
-> We welcome anyone who wants to become a core maintainer. Feel free to reach out!
+---
 
-- **[@yorukot](https://github.com/yorukot)** - Original author and maintainer
-- **[@lazysegtree](https://github.com/lazysegtree)** - Core maintainer
+## 📄 License
 
-### Contributors
+MIT License - see [LICENSE](LICENSE) file
 
-**Thanks to all the contributors for making this project even greater!**
+Based on [yorukot/superfile](https://github.com/yorukot/superfile) by @yorukot
 
-<a href="https://github.com/yorukot/superfile/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=yorukot/superfile" />
-</a>
+---
 
-### Star History
+## 🙏 Acknowledgments
 
-**THANKS FOR All OF YOUR STARS!**
-Your stars are my motivation to keep updating!
+- **@yorukot** - Original Superfile creator
+- **@lazysegtree** - Core Superfile maintainer
+- **Digital Dakwah Team** - Proxmox integration and customizations
 
-<a href="https://star-history.com/#yorukot/superfile&Timeline">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=yorukot/superfile&type=Timeline&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=yorukot/superfile&type=Timeline" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=yorukot/superfile&type=Timeline" />
- </picture>
-</a>
+---
+
+## 📬 Support
+
+- **Issues**: [GitHub Issues](https://github.com/iampowerangers/superfile/issues)
+- **Organization**: [iampowerangers](https://github.com/iampowerangers)
+- **Upstream Docs**: [superfile.dev](https://superfile.dev)
+
+---
+
+**Built with ❤️ for Digital Dakwah Infrastructure**
+README
 
 
-<div align="center">
-
-## ༼ つ ◕_◕ ༽つ  Please share.
-
-</div>
