@@ -1,0 +1,20 @@
+#!/bin/bash
+clear
+echo "======================================================================"
+echo "         PROXMOX VE STATUS - $(hostname)"
+echo "======================================================================"
+echo ""
+echo "=== NODE RESOURCES ==="
+echo "  CPU Usage:  $(top -bn1 | grep "Cpu(s)" | awk '{print $2}')%"
+echo "  Memory:     $(free -h | awk '/^Mem:/ {print $3 " / " $2}')"
+echo "  Root Disk:  $(df -h / | awk 'NR==2 {print $3 " / " $2 " (" $5 ")"}')"
+echo ""
+echo "=== VIRTUAL MACHINES ==="
+if command -v qm &>/dev/null; then
+    qm list 2>/dev/null || echo "  Proxmox commands not available"
+else
+    echo "  Not on Proxmox node"
+fi
+echo ""
+echo "======================================================================"
+read -p "Press Enter to continue..."

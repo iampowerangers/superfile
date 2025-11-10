@@ -1,0 +1,13 @@
+#!/bin/bash
+clear
+echo "======================================================================"
+echo "              MOUNT STATUS"
+echo "======================================================================"
+echo ""
+df -h | grep -vE "^tmpfs|^udev" | head -10
+echo ""
+echo "=== NFS MOUNTS ==="
+mount | grep 'type nfs' || echo "  No NFS mounts"
+echo ""
+echo "======================================================================"
+read -p "Press Enter to continue..."

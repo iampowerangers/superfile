@@ -1,0 +1,52 @@
+#!/bin/bash
+# Digital Dakwah Superfile - Printable Cheat Sheet
+
+cat << 'CHEAT'
+
+        DIGITAL DAKWAH SUPERFILE - VIM HOTKEY CHEATSHEET          ║
+
+
+ NAVIGATION                                                        │
+
+  j/↓      Down    │  k/↑      Up       │  h/←    Parent  │  l/→  Enter │
+  gg       Top     │  G        Bottom   │  Ctrl+d Page↓  │  Page↑ Ctrl+u
+
+
+
+ FILE OPS                                                          │
+
+  y   Yank   │  Cut     p   Paste  │  d   Delete  │  Permanentx  D    
+  a   Create │  Rename     Space Select│  v   All     │  e  Edit     │r 
+
+
+
+ PANELS                                                            │
+
+  n   New    │  Close     Tab  Next   │  s   Sidebar │  Preview  f w  
+  P   Pin    │  /   Search │  :    Command│  ?   Help    │  q  Quit    │
+
+
+
+ PROXMOX INTEGRATION                                               │
+
+  :pve-status      Infrastructure dashboard                        │
+  :pct-enter 116   Container 116 shell                             │
+  :mount-status    Filesystem mounts                               │
+  :vm-list         All VMs overview                                │
+  :spf-help        Full help guide                                 │
+
+  :qm list         │  list   :pvesm status             │:pct       
+  :qm start 100    │  :pct start 116  │  :df -h                    │
+
+
+ THEME: Catppuccin (Soft Pastels) 
+Change: ~/.config/superfile/config.toml → theme = 'dracula'
+
+ TIPS ═══
+ Cd-on-quit: Shell stays in last directory
+ Bat syntax: 200+ languages, Git-aware
+ Images: Preview in Kitty/iTerm2/WezTerm
+ Bookmarks: Pin with 'P', persist forever
+
+Digital Dakwah Superfile v1.4.0 | Proxmox Edition
+CHEAT

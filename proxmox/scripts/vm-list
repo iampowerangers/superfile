@@ -1,0 +1,14 @@
+#!/bin/bash
+clear
+echo "======================================================================"
+echo "              VIRTUAL MACHINES STATUS"
+echo "======================================================================"
+echo ""
+if command -v qm &>/dev/null; then
+    qm list 2>/dev/null || echo "No VMs found"
+else
+    echo "qm command not found (not on Proxmox node)"
+fi
+echo ""
+echo "======================================================================"
+read -p "Press Enter to continue..."

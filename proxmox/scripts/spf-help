@@ -1,0 +1,105 @@
+#!/bin/bash
+# Digital Dakwah Superfile - Custom Help Display
+# Usage from Superfile command mode: :spf-help
+
+clear
+cat << 'HELPTEXT'
+
+          DIGITAL DAKWAH SUPERFILE - PROXMOX EDITION                ║
+                      Quick Reference Guide                         ║
+
+ VIM NAVIGATION ═══
+  j / ↓         Move down             │  gg         Jump to top
+  k / ↑         up   G          Jump to bottomMove               
+  h / ←         Parent directory      │  Ctrl+d     Page down
+  l / → / Enter/preview       Ctrl+u     Page up↵         
+
+ FILE OPERATIONS ═══
+  y             Yank (copy)           │  a          Create file/dir
+  x             Cut files             │  r          Rename
+  p             Paste                 │  d          Delete (trash)
+  Space         Select/deselect       │  D          Permanent delete
+  v             Select all            │  e          Edit ($EDITOR)
+
+ PANELS & LAYOUT ═══
+  n             panel   s          SidebarNew             
+  w             Close panel           │  f          Toggle preview
+  Tab           Next panel            │  P          Pin directory
+  q             Quit Superfile        │  ?          Native help
+
+ SEARCH & COMMANDS ═══
+  /             Search files          │  :          Command mode
+  >             SPF prompt            │  :spf-help  This guide
+
+
+               PROXMOX INFRASTRUCTURE INTEGRATION                   ║
+
+ HELPER SCRIPTS (via :command mode) ═
+  :pve-status         Node dashboard (CPU, RAM, VMs, storage)
+  :pct-enter 116      Enter LXC container 116
+  :mount-status       NFS/Samba/SSHFS mount status
+  :vm-list            List all VMs with details
+
+ DIRECT PROXMOX COMMANDS ═══
+  :pvesh get /nodes/arsy/status    Node resources
+  :qm list                         Quick VM list
+  :pct list                        Quick container list
+  :pvesm status                    Storage pools
+  :df -h                           Disk usage
+  :qm start 100                    Start VM 100
+  :pct start 116                   Start container 116
+
+ PROXMOX USEFUL QUERIES ═══
+  :qm status 100                   VM 100 detailed status
+  :pct status 116                  Container 116 status
+  :pvesh get /nodes/arsy/network   Network interfaces
+  :pvesh get /cluster/backup       Backup jobs
+
+
+                      CUSTOMIZATION & TIPS                          ║
+
+ THEME ══
+  Current: Catppuccin (soft pastels, low eye strain)
+  Config:  ~/.config/superfile/config.toml
+  Change:  Edit config → theme = 'dracula' | 'nord' | 'gruvbox'
+  Available: 23 themes in ~/.config/superfile/theme/
+
+ FILE PREVIEW ═══
+  • Syntax highlighting: 200+ languages via bat
+  • Git integration: Shows file diffs
+  • Image preview: Supported in Kitty, iTerm2, WezTerm
+  • Toggle: Press 'l' or Enter on file
+
+ EDITOR INTEGRATION ══
+  • Set default: export EDITOR=nvim in ~/.bashrc
+  • In Superfile: Press 'e' to edit with your preferred editor
+  • Directory edit: Press 'E' to open in VSCode/Sublime
+
+ ADVANCED TIPS ══
+  • Cd-on-quit enabled: Shell stays in last directory after quit
+ Bookmarks persist: Pin dirs with 'P', access via sidebar 's'  
+  • Command history: Use ↑/↓ in command mode to recall commands
+ Multi-select: Space to select files, then y/x/d to batch operate  
+  • Quick navigation: Type directory name to jump (fuzzy search)
+
+ SYSTEM INFO ═
+  Version:    v1.4.0 Digital Dakwah Custom Build
+  Binary:     /usr/local/bin/spf (22MB)
+  Config:     ~/.config/superfile/
+  Scripts:    ~/bin/ (pve-status, pct-enter, mount-status, vm-list)
+  Theme:      Catppuccin (embedded default)
+  Hotkeys:    Vim-style (embedded)
+  Auto-update: Disabled (offline-ready)
+
+ TROUBLESHOOTING ═══
+  • Icons missing: Install Nerd Font or set nerdfont = false
+  • No syntax colors: Install bat (apt install bat)
+  • Theme not applied: Delete ~/.config/superfile/ and restart
+  • Hotkeys wrong: Check ~/.config/superfile/hotkeys.toml
+
+Digital Dakwah Proxmox Network: 192.168.1.100/24
+Documentation: https://superfile.dev
+HELPTEXT
+
+echo ""
+read -p "Press Enter to return to Superfile..."

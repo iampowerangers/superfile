@@ -10,10 +10,10 @@ editor = ""
 dir_editor = ""
 #
 # Auto check for update
-auto_check_update = true
+auto_check_update = false
 # 
 # Cd on quit (For more details, please check out https://superfile.dev/configure/superfile-config/#cd_on_quit)
-cd_on_quit = false
+cd_on_quit = true
 #
 # Whether to open file preview automatically every time superfile is opened.
 default_open_file_preview = true
@@ -52,7 +52,7 @@ ignore_missing_fields = false
 # ================   Style =================
 #
 # Whether to use the builtin syntax highlighting with chroma or use bat. Values: "" for builtin chroma, "bat" for bat
-code_previewer = ''
+code_previewer = 'bat'
 # 
 # If you don't have or don't want Nerdfont installed you can turn this off
 nerdfont = true
@@ -67,7 +67,7 @@ transparent_background = false
 file_preview_width = 0
 #
 # The length of the sidebar. If you don't want to display the sidebar, you can input 0 directly. If you want to display the value, please place it in the range of 3-20.
-sidebar_width = 20
+sidebar_width = 15
 #
 # Border style
 # Make sure to add strings exactly one character wide. Use ' ' for borderless 

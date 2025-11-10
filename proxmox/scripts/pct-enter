@@ -1,0 +1,12 @@
+#!/bin/bash
+CTID=$1
+if [ -z "$CTID" ]; then
+    echo "=== AVAILABLE CONTAINERS ==="
+    pct list 2>/dev/null || echo "Not on Proxmox node"
+    read -p "Enter Container ID: " CTID
+fi
+if command -v pct &>/dev/null; then
+    pct enter "$CTID" 2>/dev/null || echo "Container $CTID not available"
+else
+    echo "pct command not found (not on Proxmox node)"
+fi

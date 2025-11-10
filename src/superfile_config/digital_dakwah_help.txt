@@ -1,0 +1,82 @@
+
+              DIGITAL DAKWAH SUPERFILE - QUICK REFERENCE            ║
+                     Custom Proxmox Edition v1.0                    ║
+
+ VIM NAVIGATION 
+  j / ↓        Move down in file list
+  k / ↑        Move up in file list
+  h / ←        Go to parent directory
+  l / → / ↵    Enter directory or preview file
+  gg           Jump to top of list
+  G            Jump to bottom of list
+  Ctrl+d       Page down (half screen)
+  Ctrl+u       Page up (half screen)
+
+ FILE OPERATIONS ═══
+  y            Copy selected files (yank)
+  x            Cut files
+  p            Paste to current directory
+  a            Create new file/directory (end with / for directory)
+  r            Rename selected item
+  d            Delete to trash
+  D            Permanently delete (no trash)
+  Space        Select/deselect multiple files
+  v            Select all files in current directory
+
+ PANEL MANAGEMENT ═══
+  n            Create new file panel
+  w            Close current panel
+  Tab          Switch to next panel
+  Shift+Tab    Switch to previous panel
+  s            Focus sidebar
+  f            Toggle file preview panel
+
+ BOOKMARKS & SEARCH ═══
+  P            Pin current directory to sidebar
+  /            Search files in current directory
+  :            Command mode (run shell commands)
+  >            SPF prompt mode
+  ?            Show this help panel
+
+ PROXMOX INTEGRATION (Command Mode) ══
+  :pve-status       Proxmox node dashboard (CPU, RAM, VMs, storage)
+  :pct-enter 116    Enter LXC container (replace 116 with CT ID)
+  :mount-status     Show NFS/Samba/SSHFS mounts
+  :vm-list          List all VMs with status
+
+ QUICK PROXMOX COMMANDS ═══
+  :pvesh get /nodes/arsy/status    Node resources
+  :qm list                         VM list
+  :pct list                        Container list
+  :pvesm status                    Storage status
+  :df -h                           Disk usage
+
+ EDITOR INTEGRATION ═══
+  e            Edit file with $EDITOR (nano/vim/nvim)
+  E            Open directory in GUI editor (VSCode/Sublime)
+
+ THEME & CONFIG ═══
+  Current Theme: Catppuccin (soft pastels, eye-friendly)
+  Config: ~/.config/superfile/config.toml
+  Themes: ~/.config/superfile/theme/
+  
+  Change theme: Edit config.toml → Set theme = 'dracula'
+  Available: catppuccin, dracula, nord, gruvbox, tokyonight, etc.
+
+ TIPS ═══
+  • Press 'q' to quit (with cd-on-quit, shell stays in last dir)
+  • File preview supports 200+ languages with bat syntax highlighting
+  • Sidebar bookmarks (P) persist across sessions
+  • Command mode (:) supports any shell command
+  • Image preview works in compatible terminals (Kitty, iTerm2)
+
+ SYSTEM INFO ═══
+  Version: v1.4.0 (Digital Dakwah Custom Build)
+  Config: Auto-update OFF, Offline-ready
+  Syntax: bat (Git-aware, 200+ languages)
+  Hotkeys: Vim-style (embedded)
+
+For full documentation: https://superfile.dev
+Digital Dakwah Proxmox Infrastructure: 192.168.1.100/24
+
+Press any key to close this help panel
